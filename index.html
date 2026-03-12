@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruanzzk Precision</title>
+
+<link rel="icon" href="https://i.postimg.cc/wBXXg720/IMG-20260312-WA0147.jpg">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/wBXXg720/IMG-20260312-WA0147.jpg">
+
+<meta name="theme-color" content="#000000">
+
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlJ1YW56emsgUHJlY2lzaW9uIiwKICAic2hvcnRfbmFtZSI6ICJSdWFuemp6ayIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzAwMDAwMCIsCiAgInRoZW1lX2NvbG9yIjogIiMwMDAwMDAiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJodHRwczovL2kucG9zdGltZy5jYy93QlhYZzcyMC9JTUctMjAyNjAzMTItV0EwMTQ3LmpwZyIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvanBnIgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICJodHRwczovL2kucG9zdGltZy5jYy93QlhYZzcyMC9JTUctMjAyNjAzMTItV0EwMTQ3LmpwZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvanBnIgogICAgfQogIF0KfQ==">
+
+<style>
+
+body{
+background:#000;
+color:#fff;
+font-family:sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+}
+
+.btn-apk{
+background:linear-gradient(135deg,#00c853,#007e33);
+border:none;
+padding:15px;
+border-radius:8px;
+color:#fff;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="btn-apk" onclick="instalarAPK()">
+📥 INSTALAR APLICATIVO
+</button>
+
+<script>
+
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt',(e)=>{
+e.preventDefault();
+deferredPrompt=e;
+});
+
+function instalarAPK(){
+
+if(deferredPrompt){
+
+deferredPrompt.prompt();
+
+deferredPrompt.userChoice.then((choice)=>{
+
+if(choice.outcome==="accepted"){
+alert("Aplicativo instalado!");
+}else{
+alert("Instalação cancelada");
+}
+
+deferredPrompt=null;
+
+});
+
+}else{
+
+alert("Abra no Chrome e use 'Adicionar à tela inicial'");
+
+}
+
+}
+
+</script>
+
+</body>
+  </html>
